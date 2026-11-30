@@ -7,14 +7,14 @@
 
 id = "bebra/snip"
 name = "Snip"
-version = "0.4.0"
+version = "0.4.1"
 plugin_api = 30
 author = "bebra"
 license = "MIT"
 icon = "screenshot"
 description = "Windows 11 style snipping: frozen screen, flat action bar, window highlight, Noctalia annotator, recording."
 tags = ["screenshot", "recording", "hyprland", "service", "panel"]
-dependencies = ["grimblast", "slurp", "wayfreeze", "imagemagick", "jq", "hyprpicker", "tesseract", "zbar", "gpu-screen-recorder", "wl-clipboard"]
+dependencies = ["grim", "slurp", "wayfreeze", "imagemagick", "jq", "hyprpicker", "tesseract", "zbar", "gpu-screen-recorder", "wl-clipboard"]
 
 [[setting]]
 key = "video_dir"

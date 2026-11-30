@@ -51,7 +51,7 @@ unfreeze() {
 }
 
 freeze() {
-    need grimblast; need slurp; need wayfreeze
+    need grim; need slurp; need wayfreeze
     unfreeze
     setsid wayfreeze --hide-cursor >/dev/null 2>&1 &
     echo $! > "$FREEZE_PID"
@@ -96,7 +96,7 @@ layout_bounds() {
         "\($x) \($y) \($x2) \($y2)"'
 }
 
-# Clamp a window box to the layout so grimblast never gets an off-screen region.
+# Clamp a window box to the layout so grim never gets an off-screen region.
 clamp_geom() { # "x,y WxH" → clamped geometry
     local geom="$1" x y w h bx by bx2 by2
     IFS=', x' read -r x y w h <<< "$geom"
@@ -131,7 +131,7 @@ select_geom() {
 # ── Actions ──────────────────────────────────────────────────────────────────
 
 shot() {
-    need grimblast
+    need grim
     # Let the menu panel unmap before grabbing the frozen overlay.
     sleep 0.1
     local sel geom out
@@ -139,21 +139,21 @@ shot() {
     case "$1" in
         region)
             sel=$(select_geom region) || { unfreeze; exit 0; }
-            grimblast -g "$sel" "$out" || { unfreeze; fail crop; }
+            grim -g "$sel" "$out" || { unfreeze; fail crop; }
             ;;
         window)
             sel=$(select_geom window) || { unfreeze; exit 0; }
             geom=$(clamp_geom "$sel") || { unfreeze; exit 0; }
-            grimblast -g "$geom" "$out" || { unfreeze; fail crop; }
+            grim -g "$geom" "$out" || { unfreeze; fail crop; }
             ;;
         screen)
             sel=$(monitor_under_cursor) || { unfreeze; exit 0; }
             sel="${sel%% *}"
             [ -n "$sel" ] || { unfreeze; fail monitor; }
-            grimblast -o "$sel" "$out" || { unfreeze; fail crop; }
+            grim -o "$sel" "$out" || { unfreeze; fail crop; }
             ;;
         all)
-            grimblast "$out" || { unfreeze; fail crop; }
+            grim "$out" || { unfreeze; fail crop; }
             ;;
         *)
             unfreeze
@@ -173,10 +173,10 @@ color() {
 }
 
 region_crop() { # → path of a region grabbed from the frozen frame
-    need slurp; need grimblast
+    need slurp; need grim
     local geom out="$RUN/$1.png"
     geom=$(select_geom region) || { unfreeze; exit 0; }
-    grimblast -g "$geom" "$out" || { unfreeze; fail crop; }
+    grim -g "$geom" "$out" || { unfreeze; fail crop; }
     unfreeze
     echo "$out"
 }

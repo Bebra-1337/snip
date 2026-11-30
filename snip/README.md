@@ -44,5 +44,5 @@ Hyprland (Lua):
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg plugin bebra/snip:service all open"))
 ```
 
-Зависимости: grimblast, slurp, wayfreeze, imagemagick, jq, hyprpicker, tesseract, zbar,
+Зависимости: grim, slurp, wayfreeze, imagemagick, jq, hyprpicker, tesseract, zbar,
 gpu-screen-recorder, wl-clipboard.

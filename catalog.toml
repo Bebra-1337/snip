@@ -1,7 +1,7 @@
 [[plugin]]
 id           = "bebra/snip"
 name         = "Snip"
-version      = "0.4.0"
+version      = "0.4.1"
 author       = "bebra"
 license      = "MIT"
 icon         = "screenshot"
@@ -9,4 +9,4 @@ description  = "Windows 11 style snipping: frozen screen, flat action bar, windo
 deprecated   = false
 plugin_api   = 30
 tags         = ["screenshot", "recording", "hyprland"]
-dependencies = ["grimblast", "slurp", "wayfreeze", "imagemagick", "jq", "hyprpicker", "tesseract", "zbar", "gpu-screen-recorder", "wl-clipboard"]
+dependencies = ["grim", "slurp", "wayfreeze", "imagemagick", "jq", "hyprpicker", "tesseract", "zbar", "gpu-screen-recorder", "wl-clipboard"]
