@@ -46,7 +46,7 @@
   },
   "error": {
     "missing": "Missing dependency: {value}",
-    "grim": "grim could not capture the screen",
+    "grimblast": "grimblast could not capture the screen",
     "crop": "Could not crop the screenshot",
     "annotate": "Noctalia annotation editor did not open",
     "monitor": "No monitor found"

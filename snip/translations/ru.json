@@ -46,7 +46,7 @@
   },
   "error": {
     "missing": "Не найдено: {value}",
-    "grim": "grim не смог снять экран",
+    "grimblast": "grimblast не смог снять экран",
     "crop": "Не удалось обрезать снимок",
     "annotate": "Редактор noctalia не открылся",
     "monitor": "Монитор не найден"
