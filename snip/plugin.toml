@@ -7,7 +7,7 @@
 
 id = "bebra/snip"
 name = "Snip"
-version = "0.3.0"
+version = "0.4.0"
 plugin_api = 30
 author = "bebra"
 license = "MIT"
